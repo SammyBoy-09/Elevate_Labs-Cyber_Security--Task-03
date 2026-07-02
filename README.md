@@ -8,7 +8,7 @@ To utilize a professional vulnerability scanning tool to identify, categorize, a
 
 1. **Tool Setup:** Registered, downloaded, and installed Tenable Nessus Essentials. Allowed the engine to fully compile its vulnerability signature plugins.
 
-2. **Scan Configuration:** Created a "Basic Network Scan" policy targeting the local Windows 11 host (`192.168.29.217`).
+2. **Scan Configuration:** Created a "Basic Network Scan" policy targeting the local Windows 11 host (`192.xxx.xx.xxx`).
 
 3. **Execution & Analysis:** Ran the automated scan and analyzed the resulting dashboard. Filtered findings by their Common Vulnerability Scoring System (CVSS) base scores to prioritize remediation.
 
