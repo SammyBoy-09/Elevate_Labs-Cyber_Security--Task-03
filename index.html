@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerability Scan Report</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 { color: #2c3e50; }
+        h1 { border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { border-bottom: 1px solid #bdc3c7; margin-top: 30px; padding-bottom: 5px; }
+        
+        .severity-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: white;
+            font-size: 0.9em;
+        }
+        .critical { background-color: #d32f2f; }
+        .high { background-color: #f57c00; }
+        .medium { background-color: #fbc02d; color: #333; }
+        .low { background-color: #388e3c; }
+        .info { background-color: #1976d2; }
+
+        .vuln-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+        .vuln-title {
+            margin-top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .screenshot-placeholder {
+            background-color: #e8f4f8;
+            border: 2px dashed #3498db;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #2980b9;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .screenshot-img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center;">Task - 03</h1>
+        <h1 style="text-align: center;">Vulnerability Assessment Report</h1>
+        
+        <p><strong>Target:</strong> Localhost / Windows 11 (IP: 192.xxx.xx.xxx)</p>
+        <p><strong>Scanner Used:</strong> Tenable Nessus Essentials</p>
+
+        <h2>Executive Summary</h2>
+        <p>A basic vulnerability scan was executed against the local Windows 11 host environment to identify misconfigurations, missing patches, and exposed services. The scan completed successfully in 9 minutes, classifying 32 findings based on the Common Vulnerability Scoring System (CVSS).</p>
+        
+        <div class="screenshot-placeholder">
+            <img class="screenshot-img" src="./images/chrome_dKgg62VnLF.png" alt="Nessus Scan Overview showing 3 Medium vulnerabilities and 29 Informational findings">
+            <p><em>Figure 1: Scan Overview Dashboard indicating the severity distribution.</em></p>
+        </div>
+
+        <h2>Detailed Vulnerability Findings</h2>
+        <p><em>The scanner identified legacy TCP/UDP services running on the local host that are typically unused in modern environments and pose a risk for Denial of Service (DoS) attacks.</em></p>
+
+        <!-- Vulnerability 1 -->
+        <div class="vuln-card">
+            <h3 class="vuln-title">
+                Echo Service Detection (Plugin #10061)
+                <span class="severity-badge medium">Medium</span>
+            </h3>
+            <p><strong>CVSS v3.0 Base Score:</strong> 6.5</p>
+            <p><strong>Description:</strong> The remote host is running the 'echo' service on Port 7 (tcp/udp). This service echoes any data which is sent to it. As it is largely unused today, attackers can exploit it to set up denial of service (DoS) attacks against this host.</p>
+            <p><strong>Mitigation:</strong> Under Windows systems, set the registry keys <code>EnableTcpEcho</code> and <code>EnableUdpEcho</code> to <code>0</code> under <code>HKLM\System\CurrentControlSet\Services\SimpTCP\Parameters\</code> and restart the service.</p>
+        </div>
+        
+        <div class="screenshot-placeholder">
+            <img class="screenshot-img" src="./images/chrome_1iKRkDeMIq.png" alt="Nessus Plugin detail for Echo Service Detection">
+            <p><em>Figure 2: Detailed plugin information for Echo Service Detection.</em></p>
+        </div>
+
+        <!-- Vulnerability 2 -->
+        <div class="vuln-card">
+            <h3 class="vuln-title">
+                Quote of the Day (QOTD) Service Detection (Plugin #10198)
+                <span class="severity-badge medium">Medium</span>
+            </h3>
+            <p><strong>CVSS v3.0 Base Score:</strong> 6.5</p>
+            <p><strong>Description:</strong> The host is listening for TCP/UDP connections on Port 17. The QOTD service replies with a short message. It is susceptible to a 'pingpong' attack where an IP spoofed packet between two machines running QOTD causes them to spew characters at each other indefinitely, saturating network bandwidth.</p>
+            <p><strong>Mitigation:</strong> Disable the service by configuring the Windows registry keys <code>EnableTcpQotd</code> and <code>EnableUdpQotd</code> to <code>0</code> within the <code>SimpTCP\Parameters</code> path, followed by restarting the service via command line.</p>
+        </div>
+
+        <div class="screenshot-placeholder">
+            <img class="screenshot-img" src="./images/chrome_hrzb3H23dy.png" alt="Nessus Plugin detail for Quote of the Day Service">
+            <p><em>Figure 3: Detailed plugin information for Quote of the Day (QOTD) Service.</em></p>
+        </div>
+
+        <h2>Remediation Strategy</h2>
+        <p>The medium-severity vulnerabilities identified (Echo, QOTD, and Chargen) are all legacy Simple TCP/IP Services. The most effective remediation strategy for a modern Windows 11 environment is to entirely disable or uninstall the "Simple TCPIP services" optional Windows feature, as these protocols are obsolete and unnecessarily expand the local attack surface.</p>
+    </div>
+</body>
+</html>
